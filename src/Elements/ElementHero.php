@@ -94,17 +94,17 @@ class ElementHero extends BaseElement
                     'tall'   => 'Tall',
                     'full'   => 'Full viewport',
                 ]),
-                DropdownField::create('HorizontalAlign', 'Horizontal Alignment', [
+                DropdownField::create('HorizontalAlign', 'Horizontal alignment', [
                     'left'   => 'Left',
                     'center' => 'Center',
                     'right'  => 'Right',
                 ]),
-                DropdownField::create('VerticalAlign', 'Vertical Alignment', [
+                DropdownField::create('VerticalAlign', 'Vertical alignment', [
                     'top'    => 'Top',
                     'middle' => 'Middle',
                     'bottom' => 'Bottom',
                 ]),
-                DropdownField::create('Padding', 'Content Padding', [
+                DropdownField::create('Padding', 'Content padding', [
                     'none' => 'None',
                     '20px' => 'Small (20px)',
                     '40px' => 'Medium (40px)',
@@ -113,11 +113,11 @@ class ElementHero extends BaseElement
             ])->setStartClosed(true),
 
             ToggleCompositeField::create('BackgroundSettings', 'Background', [
-                UploadField::create('BackgroundImage', 'Background Image')
+                UploadField::create('BackgroundImage', 'Background image')
                     ->setFolderName('uploads/elements/hero-slides')
                     ->setAllowedFileCategories('image/supported'),
-                ColorField::create('BackgroundColor', 'Background Color'),
-                DropdownField::create('BackgroundAttachment', 'Background Attachment', [
+                ColorField::create('BackgroundColor', 'Background color'),
+                DropdownField::create('BackgroundAttachment', 'Background attachment', [
                     'scroll' => 'Scroll (default)',
                     'fixed'  => 'Fixed (parallax)',
                     'local'  => 'Local',
@@ -125,13 +125,13 @@ class ElementHero extends BaseElement
             ])->setStartClosed(true),
 
             ToggleCompositeField::create('OverlayThemeSettings', 'Overlay & Theme', [
-                DropdownField::create('Theme', 'Text Theme', [
+                DropdownField::create('Theme', 'Text theme', [
                     'light' => 'Light (dark text)',
                     'dark'  => 'Dark (white text)',
                 ])->setDescription('Sets the default text color for content over the background'),
-                ColorField::create('OverlayColor', 'Overlay Color'),
-                NumericField::create('OverlayOpacity', 'Overlay Opacity (0–100)')
-                    ->setDescription('0 = none, 100 = fully opaque. Requires Overlay Color to be set for a custom color.'),
+                ColorField::create('OverlayColor', 'Overlay color'),
+                NumericField::create('OverlayOpacity', 'Overlay opacity (0–100)')
+                    ->setDescription('0 = none, 100 = fully opaque. Requires Overlay color to be set for a custom color.'),
             ])->setStartClosed(true),
 
             MultiLinkField::create('Links', 'Button Links'),
