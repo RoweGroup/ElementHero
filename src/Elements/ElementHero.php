@@ -3,6 +3,7 @@ namespace Antlion\ElementHero\Elements;
 
 use DNADesign\Elemental\Models\BaseElement;
 use SilverStripe\Assets\Image;
+use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\HTMLEditor\HTMLEditorField;
@@ -28,6 +29,7 @@ class ElementHero extends BaseElement
         'BackgroundColor'     => 'Varchar(20)',
         'BackgroundAttachment'=> "Enum('scroll,fixed,local','scroll')",
         'OverlayColor'        => 'Varchar(20)',
+        'LinkWholeHero'       => 'Boolean',
     ];
 
     private static array $has_one = [
@@ -80,6 +82,7 @@ class ElementHero extends BaseElement
             'BackgroundColor',
             'BackgroundAttachment',
             'OverlayColor',
+            'LinkWholeHero',
         ]);
 
         $fields->addFieldsToTab('Root.Main', [
@@ -135,9 +138,48 @@ class ElementHero extends BaseElement
             ])->setStartClosed(true),
 
             MultiLinkField::create('Links', 'Button Links'),
+            CheckboxField::create('LinkWholeHero', 'Make the whole hero a link')
+                ->setDescription($this->linkWholeHeroDescription()),
         ]);
 
         return $fields;
+    }
+
+    private function linkWholeHeroDescription(): string
+    {
+        $count = $this->isInDB() ? $this->Links()->count() : 0;
+        $base = 'Uses the button link: clicking anywhere on the hero follows it, and the background image zooms on hover.';
+
+        if ($count === 1) {
+            return $base;
+        }
+
+        return $base . ' Only works with exactly one button link'
+            . ($count > 1 ? " (this hero has $count), so it is off until the others are removed." : ': add one, then save.');
+    }
+
+    /** The whole-hero option applies only with exactly one link. */
+    public function IsWholeLink(): bool
+    {
+        return (bool) $this->LinkWholeHero && $this->Links()->count() === 1;
+    }
+
+    /**
+     * When the whole hero is a link, the background image moves to its own
+     * layer so it can zoom on hover. Not with a fixed (parallax) background,
+     * which a transformed layer would break.
+     */
+    public function HasZoomLayer(): bool
+    {
+        return $this->IsWholeLink()
+            && $this->BackgroundImageID
+            && $this->BackgroundImage()->exists()
+            && $this->BackgroundAttachment !== 'fixed';
+    }
+
+    public function ZoomLayerStyle(): string
+    {
+        return "background-image: url('" . $this->BackgroundImage()->URL . "');";
     }
 
     // 0–100 int -> 0–1 float string
@@ -157,7 +199,7 @@ class ElementHero extends BaseElement
     {
         $parts = [];
 
-        if ($this->BackgroundImageID && $this->BackgroundImage()->exists()) {
+        if ($this->BackgroundImageID && $this->BackgroundImage()->exists() && !$this->HasZoomLayer()) {
             $parts[] = "background-image: url('" . $this->BackgroundImage()->URL . "')";
         }
 

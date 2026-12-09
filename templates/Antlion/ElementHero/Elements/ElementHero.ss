@@ -1,7 +1,11 @@
 <%-- <% require themedCSS('hero') %> --%>
 <% require css('antlion/element-hero:client/css/hero.css') %>
 <% cached $CacheKey %>
-<div class="hero-section hero-{$Theme} hero-h-{$Height} <% if $ExtraClass %> $ExtraClass<% end_if %>"<% if $HeroStyle %> style="{$HeroStyle}"<% end_if %>>
+<div class="hero-section hero-{$Theme} hero-h-{$Height}<% if $IsWholeLink %> hero-linked<% end_if %><% if $ExtraClass %> $ExtraClass<% end_if %>"<% if $HeroStyle %> style="{$HeroStyle}"<% end_if %>>
+
+  <% if $HasZoomLayer %>
+    <div class="hero-bg" style="{$ZoomLayerStyle}" aria-hidden="true"></div>
+  <% end_if %>
 
   <% if $HasOverlay %>
     <div class="hero-overlay" style="{$OverlayStyle}"></div>
@@ -20,7 +24,7 @@
       <% if $Links.Exists %>
         <div class="button-group stacked-for-small {$HorizontalAlignClass}">
           <% loop $Links %>
-            <a class="button $CssClass" href="$URL" <% if $RemodalTarget %>data-remodal-target="$RemodalTarget"<% end_if %> <% if $OpenInNew %> target="_blank" rel="noopener noreferrer"<% end_if %>>$Title.XML</a>
+            <a class="button $CssClass<% if $Up.IsWholeLink %> hero-cover-link<% end_if %>" href="$URL" <% if $RemodalTarget %>data-remodal-target="$RemodalTarget"<% end_if %> <% if $OpenInNew %> target="_blank" rel="noopener noreferrer"<% end_if %>>$Title.XML</a>
             <% end_loop %>
         </div>
       <% end_if %>
